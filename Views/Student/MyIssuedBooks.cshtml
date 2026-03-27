@@ -1,0 +1,86 @@
+﻿@model IEnumerable<LibraryManagementSystem2.ViewModels.BookIssueVM>
+
+<h2 class="mb-4">📚 My Issued Books</h2>
+
+<!-- SUMMARY CARDS -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Books</h5>
+            <h3>@Model.Count()</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h5>Returned</h5>
+            <h3>@Model.Count(x => x.IsReturned)</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white p-3">
+            <h5>Not Returned</h5>
+            <h3>@Model.Count(x => !x.IsReturned)</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card p-3 shadow-sm">
+
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var isOverdue = !item.IsReturned && item.DueDate < DateTime.Now;
+
+                <tr class="@(isOverdue ? "table-danger" : "")">
+
+                    <td>
+                        <strong>@item.BookName</strong>
+                    </td>
+
+                    <td>
+                        @item.IssueDate.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+                        @item.DueDate.ToString("dd MMM yyyy")
+                    </td>
+
+                    <td>
+                        @if (!item.IsReturned)
+                        {
+                            if (isOverdue)
+                            {
+                                <span class="badge bg-danger">Overdue</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Not Returned</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Returned</span>
+                        }
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

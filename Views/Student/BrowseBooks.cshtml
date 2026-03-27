@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LibraryManagementSystem2.Models.Book>
+
+<h2>📚 Browse Books</h2>
+
+<table class="table table-hover mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Available</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookName</td>
+                <td>@item.AuthorName</td>
+                <td>@item.AvailableQuantity</td>
+
+                <td>
+                    <button class="btn btn-primary"
+                            onclick="requestBook('@item.BookId')">
+                        Request
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    function requestBook(bookId) {
+        fetch('/Student/RequestBook', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ bookId: bookId })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Request Sent ✅");
+        });
+    }
+</script>

@@ -1,0 +1,180 @@
+﻿@model IEnumerable<dynamic>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: #f5f7fb;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .page-title {
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .card-custom {
+        border-radius: 14px;
+        border: none;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        background: white;
+    }
+
+    .table thead {
+        background: #7f1d1d;
+        color: white;
+    }
+
+    .table tbody tr {
+        transition: 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            transform: scale(1.01);
+            background: #fafafa;
+        }
+
+    .badge-late {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .fine-box {
+        background: #fff1f2;
+        color: #b91c1c;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn-reminder {
+        background: #2563eb;
+        color: white;
+        border-radius: 8px;
+        padding: 6px 12px;
+        border: none;
+        font-size: 14px;
+    }
+
+        .btn-reminder:hover {
+            background: #1d4ed8;
+        }
+
+    .high-overdue {
+        background: #fff5f5;
+        border-left: 4px solid #dc2626;
+    }
+
+    .summary-box {
+        background: #7f1d1d;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2 class="page-title">⚠️ Overdue Books</h2>
+
+        <div class="summary-box">
+            Total: @Model.Count() books
+        </div>
+    </div>
+
+    <!-- Card -->
+    <div class="card card-custom p-3">
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Due Date</th>
+                        <th>Days Late</th>
+                        <th>Fine</th>
+                        <th style="width:140px;">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var isHigh = item.DaysLate > 10;
+
+                        <tr class="@(isHigh ? "high-overdue" : "")">
+
+                            <!-- Book -->
+                            <td>
+                                <div class="fw-semibold">@item.BookId</div>
+                                <small class="text-muted">Book ID</small>
+                            </td>
+
+                            <!-- Student -->
+                            <td>
+                                <div class="fw-semibold">@item.StudentId</div>
+                                <small class="text-muted">Student</small>
+                            </td>
+
+                            <!-- Due Date -->
+                            <td>
+                                @item.DueDate.ToString("dd MMM yyyy")
+                            </td>
+
+                            <!-- Days Late -->
+                            <td>
+                                <span class="badge-late">
+                                    @item.DaysLate days
+                                </span>
+                            </td>
+
+                            <!-- Fine -->
+                            <td>
+                                <span class="fine-box">
+                                    ₹@item.Fine
+                                </span>
+                            </td>
+
+                            <!-- Action -->
+                            <td>
+                                <button class="btn-reminder"
+                                        onclick="sendReminder(@item.StudentId)">
+                                    📧 Reminder
+                                </button>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    function sendReminder(studentId) {
+    $.post('/Librarian/SendReminder', { studentId: studentId }, function () {
+    alert("📧 Reminder Sent!");
+    });
+    }
+</script>

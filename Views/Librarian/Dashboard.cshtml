@@ -1,0 +1,51 @@
+﻿@using LibraryManagementSystem2.ViewModels
+@model DashboardVM
+
+<h2>Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h4>Total Books</h4>
+            <h2>@Model.TotalBooks</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h4>Issued Books</h4>
+            <h2>@Model.IssuedBooks</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white p-3">
+            <h4>Overdue Books</h4>
+            <h2>@Model.OverdueBooks</h2>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h3>Recent Activity</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Issue Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.RecentActivities)
+        {
+            <tr>
+                <td>@item.BookName</td>
+                <td>@item.StudentName</td>
+                <td>@item.IssueDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Add Books";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+    }
+
+    .glass-card {
+        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        padding: 20px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .table {
+        color: white;
+    }
+
+    .table thead {
+        background: rgba(255,255,255,0.1);
+    }
+
+    input {
+        background: rgba(255,255,255,0.1) !important;
+        border: none !important;
+        color: white !important;
+        border-radius: 8px !important;
+    }
+
+    input::placeholder {
+        color: #cbd5f5;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border: none;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border: none;
+    }
+
+    .deleteRow {
+        background: rgba(239,68,68,0.2);
+        border: none;
+        color: #f87171;
+        border-radius: 6px;
+        padding: 5px 10px;
+    }
+
+    .deleteRow:hover {
+        background: rgba(239,68,68,0.4);
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+        background: rgba(255,255,255,0.1);
+        border: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: white;
+    }
+
+    .light-mode {
+        background: #f5f7fb !important;
+        color: black !important;
+    }
+
+    .light-mode input {
+        background: white !important;
+        color: black !important;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="top-bar">
+        <h2>📚 Add Books</h2>
+        <button class="toggle-btn" onclick="toggleMode()">🌙 Toggle Mode</button>
+    </div>
+
+    <div class="glass-card">
+
+        <div class="d-flex justify-content-between mb-3">
+            <button id="addRow" class="btn btn-add">➕ Add Row</button>
+            <button id="submitBooks" class="btn btn-submit">🚀 Submit</button>
+        </div>
+
+        <div class="table-responsive">
+            <table id="bookTable" class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Name</th>
+                        <th>Author</th>
+                        <th>Qty</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td><input class="form-control bookId" placeholder="BK001"></td>
+                        <td><input class="form-control bookName" placeholder="Book Name"></td>
+                        <td><input class="form-control author" placeholder="Author"></td>
+                        <td><input class="form-control qty" type="number"></td>
+                        <td><button class="deleteRow">❌</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $("#addRow").click(function () {
+        $("#bookTable tbody").append(`
+            <tr style="animation: fadeIn 0.3s;">
+                <td><input class="form-control bookId"></td>
+                <td><input class="form-control bookName"></td>
+                <td><input class="form-control author"></td>
+                <td><input class="form-control qty" type="number"></td>
+                <td><button class="deleteRow">❌</button></td>
+            </tr>
+        `);
+    });
+
+    $(document).on("click", ".deleteRow", function () {
+        $(this).closest("tr").fadeOut(200, function () {
+            $(this).remove();
+        });
+    });
+
+    $("#submitBooks").click(function () {
+        let books = [];
+
+        $("#bookTable tbody tr").each(function () {
+            books.push({
+                BookId: $(this).find(".bookId").val(),
+                BookName: $(this).find(".bookName").val(),
+                AuthorName: $(this).find(".author").val(),
+                Quantity: parseInt($(this).find(".qty").val())
+            });
+        });
+
+        $.ajax({
+            url: '/Librarian/AddBooks',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(books),
+            success: function () {
+                alert("🔥 Books Added!");
+                location.reload();
+            }
+        });
+    });
+
+    function toggleMode() {
+        document.body.classList.toggle("light-mode");
+    }
+</script>

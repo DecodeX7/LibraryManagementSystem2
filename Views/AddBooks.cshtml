@@ -1,0 +1,57 @@
+﻿<table class="table" id="bookTable">
+    <thead>
+        <tr>
+            <th>Book ID</th>
+            <th>Name</th>
+            <th>Author</th>
+            <th>Qty</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><input type="text" class="form-control b-id" /></td>
+            <td><input type="text" class="form-control b-name" /></td>
+            <td><input type="text" class="form-control b-author" /></td>
+            <td><input type="number" class="form-control b-qty" /></td>
+            <td>
+                <button type="button" class="btn btn-success add-row">+</button>
+                <button type="button" class="btn btn-danger remove-row">-</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<button id="btnSubmit" class="btn btn-primary">Submit All Books</button>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).on('click', '.add-row', function() {
+    var row = $(this).closest('tr').clone();
+    row.find('input').val('');
+    $('#bookTable tbody').append(row);
+    });
+
+    $(document).on('click', '.remove-row', function() {
+    if($('#bookTable tbody tr').length > 1) $(this).closest('tr').remove();
+    });
+
+    $('#btnSubmit').click(function() {
+    var books = [];
+    $('#bookTable tbody tr').each(function() {
+    books.push({
+    BookId: $(this).find('.b-id').val(),
+    BookName: $(this).find('.b-name').val(),
+    AuthorName: $(this).find('.b-author').val(),
+    Quantity: $(this).find('.b-qty').val()
+    });
+    });
+
+    $.ajax({
+    url: '/Librarian/SaveBooks',
+    type: 'POST',
+    contentType: 'application/json',
+    data: JSON.stringify(books),
+    success: function(res) { alert('Stored Successfully!'); }
+    });
+    });
+</script>

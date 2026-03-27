@@ -1,0 +1,82 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Role</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: #f4f4f4;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+            }
+
+            .box {
+                width: 800px;
+                display: flex;
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .left {
+                width: 50%;
+                background: #f5efe6;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .right {
+                width: 50%;
+                padding: 40px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+                margin-top: 15px;
+                background: #2f3e2f;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <div class="left">
+            <img src="/images/books.png" width="250" />
+        </div>
+
+        <div class="right">
+            <h2>Select Role</h2>
+
+            <form method="get" action="/Account/Login">
+                <input type="hidden" name="role" value="Student" />
+                <button class="btn">Student</button>
+            </form>
+
+            <form method="get" action="/Account/Login">
+                <input type="hidden" name="role" value="Librarian" />
+                <button class="btn">Librarian</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
